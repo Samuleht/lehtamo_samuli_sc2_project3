@@ -1,0 +1,17 @@
+input.dat format:
+
+N,T,dt,m
+mass1,pos1,vel1,name1
+mass2,pos2,vel2,name2
+...
+massN,posN,velN,nameN 
+
+where 
+N is the number of bodies, 
+T is the total length of the simulation in seconds, 
+dt is the length of a timestep in seconds,
+m is the number of timesteps between log outputs,
+massK is the mass of the Kth object in kilograms,
+posK is the initial position of the Kth object in meters,
+velK is the initial velocity of the Kth object in meters,
+nameK is the name of the Kth object

@@ -1,0 +1,9 @@
+# <T> <dt> <steps>
+10 0.01 -1
+
+# <N> <m> <k>
+2 20 10
+
+# For each object: <name> <mass> <x> <y> <z> <vx> <vy> <vz>
+Planet1 10 0.0 0.0 0.0 1.0 0.0 0.0
+Planet2 1 10.0 0.0 0.0 -1.0 0.0 1.0
