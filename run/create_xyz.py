@@ -1,0 +1,62 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+# Read the input parameters from the input file
+with open(Path(__file__).parent / "input.dat", "r") as f:
+    linecount = 0
+    objects = {}
+    for line in f:
+        if line.startswith("#") or line.strip() == "":
+            continue
+
+        if linecount == 0:
+            T, dt, steps = map(float, line.split(" "))
+        elif linecount == 1:
+            N, m, k = map(float, line.split(" "))
+        else:
+            name, mass, x0, y0, z0, vx0, vy0, vz0 = line.split(" ")
+            objects[name] = {
+                "mass": mass,
+                "pos_array": [[float(x0), float(y0), float(z0)]],
+            }
+
+        linecount += 1
+    if linecount < 3:
+        raise ValueError("Input file must contain at least 3 lines of data.")
+
+# Create a custom datatype to read the output file using np.loadtxt
+output_dtype = np.dtype([
+    ("time", "f8"),
+    ("name", "U20"),
+    ("x", "f8"),
+    ("y", "f8"),
+    ("z", "f8"),
+])
+
+raw_output = np.loadtxt(Path(__file__).parent / "output.dat", delimiter=",", dtype=output_dtype)
+row_counter = 0
+time_array = [0]
+for row in raw_output:
+    objects[row["name"]]["pos_array"].append([row["x"], row["y"], row["z"]])
+    row_counter += 1
+    if row_counter == N:
+        time_array.append(row["time"])
+        row_counter = 0
+
+ovito_radii = {
+    "Sun": 2,
+    "Earth": 0.7,
+}
+
+
+# Now we have all the data in the objects dictionary and the time_array list
+# We write the data into a .xyz file to be used for visualization in Ovito
+# We convert the distance unit to 10^10 meters and time unit to daysfor easier to work with values
+with open(Path(__file__).parent / "output.xyz", "w") as f:
+    for i, time in enumerate(time_array):
+        f.write(f"{int(N)}\n")
+        f.write(f'Lattice="0 0 0 0 0 0 0 0 0" Properties=species:S:1:pos:R:3:radius:R:1 Time={time / (24*60*60):.2f}\n')
+        for name, data in objects.items():
+            pos = np.array(data["pos_array"][i]) / 1e10  # Convert to 10^10 meters
+            f.write(f"{name} {pos[0]} {pos[1]} {pos[2]} {ovito_radii.get(name, 1)}\n")

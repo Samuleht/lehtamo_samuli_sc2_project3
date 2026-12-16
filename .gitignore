@@ -1,0 +1,6 @@
+src/main.o
+src/body.o
+src/parse.o
+run/planetary_motion_simulation
+run/output.dat
+run/output.xyz

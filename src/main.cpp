@@ -44,11 +44,10 @@ void print_objects(const std::vector<Body>& bodies) {
     }
 }
 
-void save(const std::vector<Body>& bodies, int step, std::ofstream& file) {
+void save(const std::vector<Body>& bodies, double time, std::ofstream& file) {
     for (const auto& body : bodies) {
-        file << step << "," << body.name << "," 
-             << body.pos.x << "," << body.pos.y << "," << body.pos.z << "," 
-             << body.vel.x << "," << body.vel.y << "," << body.vel.z << "\n";
+        file << time << "," << body.name << "," 
+             << body.pos.x << "," << body.pos.y << "," << body.pos.z << "\n";
     }
 }
 
@@ -102,30 +101,34 @@ int main() {
     int log_counter = 0;
     int save_counter = 0;
     int saves_made = 0;
+    double time = 0.0;
     for (int step = 0; step <= steps; step++) {
         // Update positions, accelerations, and velocities
         update_positions(bodies, dt);
         accelerate(bodies);
         update_velocities(bodies, dt);
 
-        log_counter++;
-        save_counter++;
+        time = step * dt;
 
         // Logging
         if (log_counter == log_interval) {
             std::cout << "Number of objects: " << N << " | Number of writes to file: " << saves_made << "\n"
-                      << "Step " << step << ", Simulation time: " << step * dt << " s\n";
+                      << "Step " << step << ", Simulation time: " << time << " s\n";
             print_objects(bodies);
             log_counter = 0;
         }
 
         // Saving
         if (save_counter == save_interval) {
-            save(bodies, step, output_file);
+            save(bodies, time, output_file);
             save_counter = 0;
             saves_made++;
         }
+        
+        log_counter++;
+        save_counter++;
     }
+    
 
     return 0;
 }
