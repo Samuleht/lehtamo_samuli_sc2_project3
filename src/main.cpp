@@ -38,10 +38,11 @@ void update_velocities(std::vector<Body>& bodies, double dt) {
 
 void print_objects(const std::vector<Body>& bodies) {
     for (const auto& body : bodies) {
-        std::cout << body.name << ": x = (" 
+        std::cout << " " << body.name << ": x = (" 
                   << body.pos.x << ", " << body.pos.y << ", " << body.pos.z << "), v = (" 
                   << body.vel.x << ", " << body.vel.y << ", " << body.vel.z << ")\n";
     }
+    std::cout << "\n";
 }
 
 void save(const std::vector<Body>& bodies, double time, std::ofstream& file) {
@@ -128,6 +129,12 @@ int main() {
         log_counter++;
         save_counter++;
     }
+
+    // Print ending message
+    std::cout << "Simulation completed!!\n" 
+              << "Number of objects: " << N << " | Total steps: " << steps << " | Final time: " << time << " s" << " | Number of writes to file: " << saves_made << "\n" 
+              << "Final state of objects:\n";
+    print_objects(bodies);
     
 
     return 0;

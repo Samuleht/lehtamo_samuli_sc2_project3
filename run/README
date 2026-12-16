@@ -1,17 +1,38 @@
-input.dat format:
+===inputting parameters===
 
-N,T,dt,m
-mass1,pos1,vel1,name1
-mass2,pos2,vel2,name2
+This simulation uses SI units (kg, m, s). All inputs should be given in SI units.
+Scientific notation (4e8 for example) can be used as input values.
+
+The input parameters are read from the file input.dat.
+Comment lines beginning with # and empty lines are ignored.
+Other lines contain the input parameters with values separated by spaces.
+
+The first line contains, in order, the total simulation time T, the duration of a time step dt, and the number of iteration steps.
+If zero is given for one of these three values, it will be calculated based on the other two. 
+If all three are positive and nonzero, steps will be calculated from T and dt.
+
+The second line contains, in order, the number of objects in the simulation N, the number of steps between printing info to the terminal m,
+and the number of steps between saving the state of the system to the output file.
+
+The rest of the lines define the simulated objects. These lines should contain, in order, the object's name, mass, initial position coordinates x, y, and z, 
+and initial velocity components vx, vy, and vz.
+
+input.dat data-containing lines format:
+
+T dt steps
+N m k
+object1 mass1 x1 y1 z1 vx1 vy1 vz1
 ...
-massN,posN,velN,nameN 
+objectN massN xN yN zN vxN vyN vzN 
 
-where 
-N is the number of bodies, 
-T is the total length of the simulation in seconds, 
-dt is the length of a timestep in seconds,
-m is the number of timesteps between log outputs,
-massK is the mass of the Kth object in kilograms,
-posK is the initial position of the Kth object in meters,
-velK is the initial velocity of the Kth object in meters,
-nameK is the name of the Kth object
+
+===running the program===
+
+The planetary_motion_simulation program should be run from the run/ directory. 
+The program fetches all necessary input from the input.dat file and writes the data to run/output.dat.
+
+The create_xyz.py program creates a .xyz file from the output.dat data that is ready to be imported to Ovito.
+Ovito can then be used to visualize the data by creating an animation.
+The simulation time of each data point is included in the .xyz file so it can be added to the Ovito animation.
+In the .xyz file, distances are in units of 10^10 m and the times in units of days for easier visualisation in Ovito.
+The radii of the objects can be included in the .xyz file via the ovito_radii dict in create_xyz.py.

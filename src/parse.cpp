@@ -36,8 +36,8 @@ void parse_input(
         } else if (line_count == 1) {
             if (!(values >> N >> log_interval >> save_interval)) throw std::runtime_error("Parsing error in line 2");
             if (N <= 0) throw std::runtime_error("N must be positive");
-            if (log_interval <= 0) throw std::runtime_error("log_interval must be positive");
-            if (save_interval <= 0) throw std::runtime_error("save_interval must be positive");
+            if (log_interval <= 0) throw std::runtime_error("m must be positive");
+            if (save_interval <= 0) throw std::runtime_error("k must be positive");
         } else {
             Body body;
             if (!(values >> body.name >> body.mass >> body.pos.x >> body.pos.y >> body.pos.z

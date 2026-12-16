@@ -52,7 +52,7 @@ ovito_radii = {
 
 # Now we have all the data in the objects dictionary and the time_array list
 # We write the data into a .xyz file to be used for visualization in Ovito
-# We convert the distance unit to 10^10 meters and time unit to daysfor easier to work with values
+# We convert the distance unit to 10^10 meters and time unit to days for easier to work with values
 with open(Path(__file__).parent / "output.xyz", "w") as f:
     for i, time in enumerate(time_array):
         f.write(f"{int(N)}\n")

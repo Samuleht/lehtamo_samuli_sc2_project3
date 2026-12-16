@@ -1,0 +1,5 @@
+===compilation instructions===
+
+Run make from the src/ directory to compile the program. 
+The executable (planetary_motion_simulation) will be compiled into the run/ directory and must be from there.
+make clean (from the src/ directory) can be used to delete all object files and executables.
