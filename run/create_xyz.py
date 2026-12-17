@@ -45,18 +45,20 @@ for row in raw_output:
         row_counter = 0
 
 ovito_radii = {
-    "Sun": 2,
-    "Earth": 0.7,
+    "Sun": 3,
+    "Earth": 1,
+    "Jupiter": 2,
 }
 
 
 # Now we have all the data in the objects dictionary and the time_array list
 # We write the data into a .xyz file to be used for visualization in Ovito
 # We convert the distance unit to 10^10 meters and time unit to days for easier to work with values
+# Lattice="0 0 0 0 0 0 0 0 0" 
 with open(Path(__file__).parent / "output.xyz", "w") as f:
     for i, time in enumerate(time_array):
         f.write(f"{int(N)}\n")
-        f.write(f'Lattice="0 0 0 0 0 0 0 0 0" Properties=species:S:1:pos:R:3:radius:R:1 Time={time / (24*60*60):.2f}\n')
+        f.write(f'Properties=species:S:1:pos:R:3:radius:R:1 Time={time / (24*60*60):.2f}\n')
         for name, data in objects.items():
             pos = np.array(data["pos_array"][i]) / 1e10  # Convert to 10^10 meters
             f.write(f"{name} {pos[0]} {pos[1]} {pos[2]} {ovito_radii.get(name, 1)}\n")

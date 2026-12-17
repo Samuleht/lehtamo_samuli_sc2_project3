@@ -90,8 +90,9 @@ int main() {
     // Initial accelerations
     accelerate(bodies);
 
-    // Open output file
+    // Open output file and save initial state
     std::ofstream output_file("output.dat");
+    save(bodies, 0.0, output_file);
 
     // Print starting message
     std::cout << "Starting simulation with " << N << " bodies for " << steps << " steps.\n"
@@ -99,11 +100,9 @@ int main() {
     print_objects(bodies);
     
     // Main simulation loop
-    int log_counter = 0;
-    int save_counter = 0;
     int saves_made = 0;
     double time = 0.0;
-    for (int step = 0; step <= steps; step++) {
+    for (int step = 1; step <= steps; step++) {
         // Update positions, accelerations, and velocities
         update_positions(bodies, dt);
         accelerate(bodies);
@@ -112,22 +111,17 @@ int main() {
         time = step * dt;
 
         // Logging
-        if (log_counter == log_interval) {
+        if (step % log_interval == 0) {
             std::cout << "Number of objects: " << N << " | Number of writes to file: " << saves_made << "\n"
                       << "Step " << step << ", Simulation time: " << time << " s\n";
             print_objects(bodies);
-            log_counter = 0;
         }
 
         // Saving
-        if (save_counter == save_interval) {
+        if (step % save_interval == 0) {
             save(bodies, time, output_file);
-            save_counter = 0;
             saves_made++;
         }
-        
-        log_counter++;
-        save_counter++;
     }
 
     // Print ending message
