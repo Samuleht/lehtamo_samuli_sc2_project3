@@ -51,15 +51,15 @@ for row in raw_output:
 # Define radii of the objects for Ovito visualization (units of 10^10 meters)
 # These values are arbitrary and can be adjusted depending on the desired visualization
 ovito_radii = {
-    "Sun": 3.0,
-    "Mercury": 1.0,
-    "Venus": 1.5,
-    "Earth": 1.6,
-    "Mars": 1.2,
-    "Jupiter": 2.5,
-    "Saturn": 2.4,
-    "Uranus": 2.4,
-    "Neptune": 2.4,
+    "Sun": 2.0,
+    "Mercury": 0.7,
+    "Venus": 1.1,
+    "Earth": 1.1,
+    "Mars": 0.9,
+    "Jupiter": 1.7,
+    "Saturn": 1.5,
+    "Uranus": 1.3,
+    "Neptune": 1.3,
 }
 
 
